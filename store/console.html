@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+    <title>Fulfilment Console — Print Works — Small Victories</title>
+    <link rel="stylesheet" href="style.css">
+    <script>if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark')</script>
+</head>
+
+<body>
+    <div id="theme-toggle" onclick="toggleTheme()"></div>
+    <div class="shell">
+        <header class="masthead">
+            <div class="masthead-row">
+                <a class="back" href="./">← Catalogue</a>
+                <span class="microlabel">Artist console · not linked publicly</span>
+            </div>
+            <h1 class="pagetitle">Fulfilment</h1>
+            <p class="lede">A Stripe order has landed — compose the matching Format Framing order.
+                Pick the work and options, paste the customer’s shipping details, and copy the
+                order notes. Billing address is always yours; shipping is always the customer’s.</p>
+        </header>
+
+        <main class="console-layout">
+            <form class="console-form" id="order-form" autocomplete="off">
+                <div class="field">
+                    <div class="field-label-row"><label class="microlabel" for="f-work">01 · Work</label>
+                        <span class="field-value num" id="v-work"></span></div>
+                    <select id="f-work"></select>
+                </div>
+                <div class="field">
+                    <div class="field-label-row"><label class="microlabel" for="f-size">02 · Size</label>
+                        <span class="field-value num" id="v-size"></span></div>
+                    <select id="f-size"></select>
+                </div>
+                <div class="field">
+                    <div class="field-label-row"><label class="microlabel" for="f-finish">03 · Frame finish</label></div>
+                    <select id="f-finish"></select>
+                </div>
+                <div class="field">
+                    <div class="field-label-row"><label class="microlabel" for="f-matte">04 · Matte</label></div>
+                    <select id="f-matte"></select>
+                </div>
+                <div class="field">
+                    <div class="field-label-row"><label class="microlabel" for="f-qty">05 · Quantity</label></div>
+                    <input type="number" id="f-qty" min="1" max="10" value="1">
+                </div>
+                <div class="field">
+                    <div class="field-label-row"><label class="microlabel" for="f-edition">06 · Edition no.</label>
+                        <span class="field-value">from your ledger</span></div>
+                    <input type="text" id="f-edition" placeholder="e.g. 3">
+                </div>
+                <div class="field">
+                    <div class="field-label-row"><label class="microlabel" for="f-customer">07 · Customer name</label></div>
+                    <input type="text" id="f-customer" placeholder="From the Stripe email">
+                </div>
+                <div class="field">
+                    <div class="field-label-row"><label class="microlabel" for="f-shipping">08 · Shipping address (customer)</label></div>
+                    <textarea id="f-shipping" placeholder="Street&#10;Suburb STATE Postcode"></textarea>
+                </div>
+                <div class="field">
+                    <div class="field-label-row"><label class="microlabel" for="f-phone">09 · Customer phone</label>
+                        <span class="field-value">they get the delivery text</span></div>
+                    <input type="text" id="f-phone" placeholder="04…">
+                </div>
+                <div class="field">
+                    <div class="field-label-row"><label class="microlabel" for="f-billing">10 · Billing address (yours)</label>
+                        <span class="field-value">remembered in this browser</span></div>
+                    <textarea id="f-billing" placeholder="Your address — saved locally, never uploaded"></textarea>
+                </div>
+                <div class="field">
+                    <div class="field-label-row"><span class="microlabel">11 · Flags</span></div>
+                    <label class="check-row"><input type="checkbox" id="f-coa" checked> COA sticker — signed, edition number to back of frame</label>
+                    <label class="check-row"><input type="checkbox" id="f-whitelabel" checked> White label — no Format Framing branding</label>
+                </div>
+                <div class="field">
+                    <div class="field-label-row"><label class="microlabel" for="f-notes">12 · Extra notes</label></div>
+                    <textarea id="f-notes" placeholder="Anything else for this order"></textarea>
+                </div>
+            </form>
+
+            <aside class="order-output">
+                <div class="order-sheet">
+                    <div class="order-sheet-head">
+                        <span class="microlabel">Format Framing order notes</span>
+                        <button type="button" class="copy-btn" id="copy-order">Copy</button>
+                    </div>
+                    <pre id="order-text"></pre>
+                </div>
+
+                <table class="margin-table" aria-label="Order economics">
+                    <tbody>
+                        <tr><td>Supplier cost (per unit)</td><td id="m-cost" class="num"></td></tr>
+                        <tr><td>Retail charged (per unit)</td><td id="m-retail" class="num"></td></tr>
+                        <tr><td>Stripe fee, approx. (order)</td><td id="m-fee" class="num"></td></tr>
+                        <tr><td><strong>Net margin (order)</strong></td><td id="m-net" class="num"></td></tr>
+                    </tbody>
+                </table>
+
+                <div class="field" style="margin-top: 22px;">
+                    <div class="field-label-row"><span class="microlabel">Order routine</span></div>
+                    <ol class="steps">
+                        <li>Stripe email arrives — copy the customer’s name, address and phone into this form.</li>
+                        <li>Copy the order notes and place the order on
+                            <a href="https://formatframing.com.au/products/online-print-and-frame" rel="noopener">Format’s Print &amp; Frame page</a>.</li>
+                        <li><strong>Billing address = yours. Shipping address = the customer’s.</strong></li>
+                        <li>Log the edition number in your ledger; tracking arrives by email, the customer gets a text.</li>
+                    </ol>
+                </div>
+            </aside>
+        </main>
+
+        <footer class="footer">
+            <div>
+                <span class="microlabel">Private</span>
+                <p class="fine">This console is not linked from the storefront and is marked
+                    noindex. It stores only your billing address, locally in this browser.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="theme.js"></script>
+    <script type="module" src="console.js"></script>
+</body>
+
+</html>

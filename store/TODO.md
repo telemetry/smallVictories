@@ -69,6 +69,13 @@ Remember Stripe's fee comes out of your side: ~1.7% + $0.30 per domestic transac
 
 ## Ongoing — each order
 
+The fast way: open the **fulfilment console** at
+[smallvictories.com.au/store/console.html](https://smallvictories.com.au/store/console.html)
+(it's yours — unlinked from the storefront and marked noindex). Pick the work and
+options, paste the customer details from the Stripe email, and copy the composed
+Format Framing order notes. It remembers your billing address in the browser and
+shows the margin per order. Or manually:
+
 1. Stripe email arrives → note print, size, frame colour, matte, quantity, address, phone
 2. Place the matching order on Format's Print & Frame page — in the notes: the Dropbox
    filename, COA + edition number, white-label/packaging requests

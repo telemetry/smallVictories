@@ -8,39 +8,96 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&display=swap"
         rel="stylesheet">
-    <title>Print Store - Small Victories - Photography by Terrence Gillespie</title>
+    <title>Print Works — Small Victories — Photography by Terrence Gillespie</title>
     <meta name="description"
-        content="Framed photographic prints by Terrence Gillespie. Handmade Victorian Ash frames, archival cotton rag prints, free Australian delivery.">
+        content="A catalogue of framed photographic prints by Terrence Gillespie. Archival cotton rag, handmade Victorian Ash frames, free express delivery within Australia.">
     <link rel="stylesheet" href="style.css">
     <script>if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark')</script>
 </head>
 
 <body>
     <div id="theme-toggle" onclick="toggleTheme()"></div>
-    <div class="row">
-        <div class="header">
-            <h1>Print Store</h1>
-            <p><a href="../">← Small Victories</a></p>
-            <p class="lede">Framed photographic prints, made to order. Giclée printed on Ilford 310gsm 100%
-                cotton rag and framed by hand in Melbourne in FSC-certified Victorian Ash —
-                painted black, painted white, natural, walnut or limewash, with or without a matte —
-                behind museum-grade plexiglass. Free express delivery — Australian addresses only.</p>
+    <div class="shell">
+        <header class="masthead">
+            <div class="masthead-row">
+                <a class="back" href="../">← Small Victories</a>
+                <span class="microlabel">Catalogue of works · framed prints</span>
+            </div>
+            <h1 class="pagetitle">Print Works</h1>
+            <p class="lede">Photographs from the Small Victories portfolio, editioned and framed.
+                Each work is giclée printed on Ilford Prestige Galarie 310&nbsp;gsm 100% cotton rag,
+                dry mounted to acid-free board, and framed by hand in Melbourne in FSC-certified
+                Victorian Ash behind museum-grade plexiglass. Made to order; signed certificate of
+                authenticity. Free express delivery, tracked — Australian addresses only.</p>
+            <p class="awards-line">Terrence Gillespie — 2D Excellence Award &amp; Acquisition, Local
+                Contemporary Art Prize 2025 · Finalist, Local Contemporary Art Prize 2026 ·
+                Finalist, Galah Regional Photography Prize 2025</p>
+        </header>
+
+        <section class="spec-strip" aria-label="Materials and delivery">
+            <div>
+                <span class="microlabel">Paper</span>
+                <p>Ilford Prestige Galarie<br>310 gsm, 100% cotton rag</p>
+            </div>
+            <div>
+                <span class="microlabel">Frame</span>
+                <p>FSC Victorian Ash, handmade<br>in Melbourne — five finishes</p>
+            </div>
+            <div>
+                <span class="microlabel">Glazing</span>
+                <p>3 mm museum-grade<br>plexiglass</p>
+            </div>
+            <div>
+                <span class="microlabel">Delivery</span>
+                <p>Free express, tracked, within<br>two weeks — Australia only</p>
+            </div>
+        </section>
+
+        <div class="toolbar">
+            <div class="view-toggle" role="group" aria-label="Catalogue view">
+                <button type="button" id="view-index-btn" aria-pressed="true">Index</button>
+                <button type="button" id="view-plates-btn" aria-pressed="false">Plates</button>
+            </div>
+            <span class="microlabel" id="works-count"></span>
         </div>
 
-        <main id="prints" aria-live="polite">
-            <p class="loading">Loading prints…</p>
+        <main class="works-layout view-index" id="works-layout">
+            <ol class="work-list" id="work-list">
+                <li class="loading">Loading catalogue…</li>
+            </ol>
+            <aside class="preview-pane" aria-hidden="true">
+                <img id="preview-img" src="" alt="">
+                <div class="preview-caption">
+                    <span class="microlabel" id="preview-no"></span>
+                    <span class="microlabel" id="preview-title"></span>
+                </div>
+            </aside>
         </main>
 
-        <div class="footer">
-            <p>Each print is made to order and arrives at your door within two weeks —
-                free express, tracked. Delivery within Australia only.
-                <a href="mailto:terabyte+prints@gmail.com">Contact Terrence</a> with any questions.</p>
-            <p class="fine">Payments processed securely by Stripe. Prices in AUD and include delivery. Australian delivery only.</p>
-        </div>
+        <p class="notice" id="stripe-notice" hidden>Checkout isn’t connected yet — run the Stripe
+            setup (see README) to generate payment links.</p>
+
+        <footer class="footer">
+            <div>
+                <span class="microlabel">Orders</span>
+                <p>Each print is made to order and arrives at your door within two weeks —
+                    free express, tracked. Delivery within Australia only.</p>
+            </div>
+            <div>
+                <span class="microlabel">Contact</span>
+                <p><a href="mailto:terabyte+prints@gmail.com">terabyte+prints@gmail.com</a><br>
+                    Questions about works, sizes or editions welcome.</p>
+            </div>
+            <div>
+                <span class="microlabel">Payments</span>
+                <p class="fine">Payments processed securely by Stripe. Prices in AUD and include
+                    delivery. Australian delivery only.</p>
+            </div>
+        </footer>
     </div>
 
     <script src="theme.js"></script>
-    <script type="module" src="script.js"></script>
+    <script type="module" src="catalogue.js"></script>
 </body>
 
 </html>
