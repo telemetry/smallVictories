@@ -9,6 +9,9 @@
 }
 
 :root {
+    --font-sans: "Host Grotesk", -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif;
+    --font-body: var(--font-sans);
+    --font-display: var(--font-sans);
     --bg-color: white;
     --text-color: black;
     --link-color: hotpink;
@@ -36,13 +39,139 @@
     --ink: #e0e0e0;
 }
 
+/* Minimal — quiet, achromatic reduction: ink on white with almost no
+   lines. Whitespace carries the structure; the few hairlines that stay
+   are whisper-light. The hotpink stands down. */
+.theme-minimal {
+    --bg-color: white;
+    --text-color: #1a1a1a;
+    --link-color: #1a1a1a;
+    --visited-color: #5c5c5c;
+    --stage-color: #fafafa;
+    --line-color: #ececec;
+    --hairline: #ececec;
+    --quiet-color: #8f8f8f;
+    --faint-color: #c6c6c6;
+    --frame-edge: rgba(0, 0, 0, 0.08);
+    --ink: #1a1a1a;
+}
+
+.theme-minimal a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    text-decoration-color: rgba(0, 0, 0, 0.28);
+}
+
+.theme-minimal a.work-row {
+    text-decoration: none;
+}
+
+.theme-minimal .work-row:hover .work-title,
+.theme-minimal .work-row:focus-visible .work-title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(0, 0, 0, 0.28);
+}
+
+/* Fewer lines: whitespace separates the rows and fields. */
+.theme-minimal .work-row,
+.theme-minimal .field,
+.theme-minimal .spec-strip > div {
+    border-color: transparent;
+}
+
+.theme-minimal .work-row {
+    padding: 16px 0;
+}
+
+.theme-minimal .spec-strip,
+.theme-minimal .masthead-row,
+.theme-minimal .toolbar,
+.theme-minimal .section,
+.theme-minimal .buy-block,
+.theme-minimal .footer {
+    border-color: var(--hairline);
+}
+
+.theme-minimal .spec-table th,
+.theme-minimal .spec-table td {
+    border-bottom-color: #f2f2f2;
+}
+
+.theme-minimal .option,
+.theme-minimal .view-toggle button {
+    border-color: #e4e4e4;
+}
+
+.theme-minimal .option[aria-pressed="true"] {
+    border-color: #1a1a1a;
+    box-shadow: none;
+    background: #f6f6f6;
+}
+
+.theme-minimal .swatch[aria-pressed="true"] {
+    outline: 1px solid #8f8f8f;
+    outline-offset: 3px;
+}
+
+.theme-minimal .frame-inner {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.theme-minimal .buy:hover,
+.theme-minimal .copy-btn:hover {
+    background: #3c3c3c;
+    color: white;
+}
+
+/* Newspaper — warm newsprint, dark ink, oxblood accent; body text and
+   headlines set in a serif, microlabels and controls stay grotesk. */
+.theme-newspaper {
+    --font-body: "Newsreader", Georgia, "Times New Roman", serif;
+    --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+    --bg-color: #f7f3e9;
+    --text-color: #1d1c19;
+    --link-color: #8f1d1d;
+    --visited-color: #5e3a2e;
+    --stage-color: #eee8d9;
+    --line-color: #d9d1bd;
+    --hairline: #c9c0a9;
+    --quiet-color: #7d7664;
+    --faint-color: #aba38c;
+    --frame-edge: rgba(60, 50, 30, 0.2);
+    --ink: #1d1c19;
+}
+
+.theme-newspaper .pagetitle,
+.theme-newspaper h1,
+.theme-newspaper h2,
+.theme-newspaper .work-title {
+    font-family: var(--font-display);
+    letter-spacing: 0;
+}
+
+.theme-newspaper .pagetitle {
+    font-weight: 500;
+}
+
+.theme-newspaper .price {
+    font-family: var(--font-display);
+}
+
+.theme-newspaper .buy:hover,
+.theme-newspaper .copy-btn:hover {
+    background: var(--link-color);
+    color: #f7f3e9;
+}
+
 html {
     scroll-behavior: smooth;
 }
 
 body {
     margin: 0;
-    font-family: "Host Grotesk", -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif;
+    font-family: var(--font-body);
     font-optical-sizing: auto;
     font-weight: 400;
     background-color: var(--bg-color);
@@ -1007,4 +1136,26 @@ a.work-row:visited {
     font-size: 0.8rem;
     font-weight: 300;
     color: var(--quiet-color);
+}
+
+/* ------------------------------------------------- theme font plumbing */
+/* Labels, controls and technical numerals stay grotesk in every theme;
+   only running text and display type follow --font-body/--font-display.
+   Kept last so it wins over `font: inherit` in component rules above. */
+
+.microlabel,
+.field-value,
+.view-toggle button,
+.option,
+.buy,
+.copy-btn,
+.spec-table th,
+.work-no,
+.work-sizes,
+.work-price,
+.tech-dim-text,
+select,
+input,
+textarea {
+    font-family: var(--font-sans);
 }
