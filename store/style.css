@@ -39,26 +39,28 @@
     --ink: #e0e0e0;
 }
 
-/* Minimal — achromatic reduction: black ink on white, hard hairlines,
-   the hotpink stands down. Links take an underline for affordance. */
+/* Minimal — quiet, achromatic reduction: ink on white with almost no
+   lines. Whitespace carries the structure; the few hairlines that stay
+   are whisper-light. The hotpink stands down. */
 .theme-minimal {
     --bg-color: white;
-    --text-color: #0a0a0a;
-    --link-color: #0a0a0a;
-    --visited-color: #4a4a4a;
-    --stage-color: white;
-    --line-color: #0a0a0a;
-    --hairline: #1a1a1a;
-    --quiet-color: #6e6e6e;
-    --faint-color: #9b9b9b;
-    --frame-edge: rgba(0, 0, 0, 0.22);
-    --ink: #0a0a0a;
+    --text-color: #1a1a1a;
+    --link-color: #1a1a1a;
+    --visited-color: #5c5c5c;
+    --stage-color: #fafafa;
+    --line-color: #ececec;
+    --hairline: #ececec;
+    --quiet-color: #8f8f8f;
+    --faint-color: #c6c6c6;
+    --frame-edge: rgba(0, 0, 0, 0.08);
+    --ink: #1a1a1a;
 }
 
 .theme-minimal a {
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-underline-offset: 3px;
     text-decoration-thickness: 1px;
+    text-decoration-color: rgba(0, 0, 0, 0.28);
 }
 
 .theme-minimal a.work-row {
@@ -68,17 +70,59 @@
 .theme-minimal .work-row:hover .work-title,
 .theme-minimal .work-row:focus-visible .work-title {
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(0, 0, 0, 0.28);
+}
+
+/* Fewer lines: whitespace separates the rows and fields. */
+.theme-minimal .work-row,
+.theme-minimal .field,
+.theme-minimal .spec-strip > div {
+    border-color: transparent;
+}
+
+.theme-minimal .work-row {
+    padding: 16px 0;
+}
+
+.theme-minimal .spec-strip,
+.theme-minimal .masthead-row,
+.theme-minimal .toolbar,
+.theme-minimal .section,
+.theme-minimal .buy-block,
+.theme-minimal .footer {
+    border-color: var(--hairline);
+}
+
+.theme-minimal .spec-table th,
+.theme-minimal .spec-table td {
+    border-bottom-color: #f2f2f2;
+}
+
+.theme-minimal .option,
+.theme-minimal .view-toggle button {
+    border-color: #e4e4e4;
+}
+
+.theme-minimal .option[aria-pressed="true"] {
+    border-color: #1a1a1a;
+    box-shadow: none;
+    background: #f6f6f6;
+}
+
+.theme-minimal .swatch[aria-pressed="true"] {
+    outline: 1px solid #8f8f8f;
+    outline-offset: 3px;
+}
+
+.theme-minimal .frame-inner {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
 .theme-minimal .buy:hover,
 .theme-minimal .copy-btn:hover {
     background: #3c3c3c;
     color: white;
-}
-
-.theme-minimal .stage {
-    border-color: var(--hairline);
 }
 
 /* Newspaper — warm newsprint, dark ink, oxblood accent; body text and
