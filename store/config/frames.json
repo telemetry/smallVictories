@@ -3,6 +3,24 @@
   "supplierUrl": "https://formatframing.com.au/products/online-print-and-frame",
   "notes": "FSC-certified Victorian Ash frames handmade in Melbourne — painted black, painted white, natural, walnut or limewash, with or without a matte. Giclée print on Ilford Prestige Galarie 310gsm 100% smooth cotton rag, dry mounted to acid-free foam board, behind 3mm museum-grade plexiglass, finished with stainless steel hanging wire. Price includes print, frame and free express delivery (trackable, Australia only) — at the door within two weeks.",
   "costsAreEstimates": false,
+  "profiles": {
+    "Gallery Small": {
+      "label": "Gallery Small",
+      "style": "box",
+      "faceMm": 15,
+      "depthMm": 30,
+      "spacerMm": 0,
+      "description": "Box profile — 15 mm face, 30 mm depth"
+    },
+    "Gallery Large": {
+      "label": "Gallery Large",
+      "style": "shadowbox",
+      "faceMm": 19,
+      "depthMm": 40,
+      "spacerMm": 15,
+      "description": "Shadowbox profile — 19 mm face, 40 mm depth, 15 mm spacer"
+    }
+  },
   "mattes": [
     { "id": "no-matte", "label": "No matte" },
     { "id": "matte", "label": "White matte" }
